@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RG Engineering — Industrial Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --clr-bg: #F5F2ED;
+    --clr-surface: #FFFCF8;
+    --clr-card: #FFFFFF;
+    --clr-ink: #1A1814;
+    --clr-ink2: #4A4640;
+    --clr-ink3: #8A837A;
+    --clr-accent: #C8490A;
+    --clr-accent2: #E86B2A;
+    --clr-steel: #2B3A4E;
+    --clr-steel2: #3E5570;
+    --clr-gold: #B8820A;
+    --clr-border: rgba(26,24,20,0.1);
+    --clr-border2: rgba(26,24,20,0.06);
+    --ff-head: 'Syne', sans-serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --nav-h: 72px;
+    --radius: 4px;
+    --radius-lg: 12px;
+    --shadow: 0 2px 20px rgba(26,24,20,0.08);
+    --shadow-lg: 0 8px 48px rgba(26,24,20,0.12);
+  }
+
+  /* ── CURSOR ── */
+  * { cursor: none !important; }
+  #cursor-dot {
+    position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--clr-accent);
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, background 0.2s;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 99998; pointer-events: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--clr-accent);
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease, width 0.25s ease, height 0.25s ease, border-color 0.2s, opacity 0.2s;
+    opacity: 0.6;
+  }
+  body.cursor-hover #cursor-dot { transform: translate(-50%,-50%) scale(1.8); background: var(--clr-accent2); }
+  body.cursor-hover #cursor-ring { width: 56px; height: 56px; opacity: 0.35; }
+
+  /* ── BASE ── */
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-body);
+    background: var(--clr-bg);
+    color: var(--clr-ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--clr-accent); color: #fff; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--clr-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--clr-accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    padding: 0 5%;
+    background: rgba(245,242,237,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--clr-border2);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled { background: rgba(255,252,248,0.95); box-shadow: var(--shadow); }
+  .nav-logo {
+    font-family: var(--ff-head); font-weight: 800; font-size: 22px;
+    letter-spacing: -0.5px; color: var(--clr-ink); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px; background: var(--clr-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+  }
+  .nav-links {
+    margin-left: auto; display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--ff-body); font-size: 14px; font-weight: 400;
+    color: var(--clr-ink2); text-decoration: none; letter-spacing: 0.02em;
+    position: relative; transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1.5px; background: var(--clr-accent); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .nav-links a:hover { color: var(--clr-accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    margin-left: 36px;
+    padding: 9px 22px; background: var(--clr-accent); color: #fff !important;
+    font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0.04em;
+    border-radius: var(--radius); transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--clr-accent2) !important; transform: translateY(-1px); }
+  .nav-hamburger { display: none; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 0;
+    padding-top: var(--nav-h);
+    overflow: hidden; position: relative;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(200,73,10,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 30% 80%, rgba(43,58,78,0.05) 0%, transparent 60%);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(26,24,20,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,24,20,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black, transparent);
+  }
+  .hero-left {
+    position: relative; z-index: 1;
+    padding: 80px 48px 80px 8%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--ff-body); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--clr-accent);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+  .hero-eyebrow-line { width: 28px; height: 1.5px; background: var(--clr-accent); }
+  .hero-h1 {
+    font-family: var(--ff-head); font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+    color: var(--clr-ink);
+    opacity: 0; animation: fadeUp 0.9s 0.35s ease forwards;
+  }
+  .hero-h1 .accent { color: var(--clr-accent); }
+  .hero-h1 .block { display: block; }
+  .hero-desc {
+    margin-top: 24px; font-size: 16px; font-weight: 300; line-height: 1.75;
+    color: var(--clr-ink2); max-width: 460px;
+    opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards;
+  }
+  .hero-actions {
+    margin-top: 40px; display: flex; align-items: center; gap: 20px;
+    opacity: 0; animation: fadeUp 0.9s 0.65s ease forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; background: var(--clr-accent); color: #fff;
+    font-family: var(--ff-body); font-size: 14px; font-weight: 500;
+    letter-spacing: 0.04em; border-radius: var(--radius);
+    text-decoration: none; border: none; transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { background: var(--clr-accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,73,10,0.3); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--ff-body); font-size: 14px; font-weight: 400;
+    color: var(--clr-ink2); text-decoration: none;
+    border: 1px solid var(--clr-border); padding: 14px 24px;
+    border-radius: var(--radius); background: var(--clr-surface);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--clr-accent); color: var(--clr-accent); transform: translateY(-2px); }
+  .btn-arrow { font-size: 16px; transition: transform 0.2s; }
+  .btn-primary:hover .btn-arrow, .btn-secondary:hover .btn-arrow { transform: translateX(3px); }
+  .hero-stats {
+    margin-top: 56px; display: flex; gap: 36px;
+    opacity: 0; animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+  .hero-stat-divider { width: 1px; background: var(--clr-border); }
+  .hero-stat-num {
+    font-family: var(--ff-head); font-size: 28px; font-weight: 700;
+    color: var(--clr-ink); letter-spacing: -1px;
+  }
+  .hero-stat-num span { color: var(--clr-accent); }
+  .hero-stat-label { font-size: 12px; color: var(--clr-ink3); margin-top: 2px; letter-spacing: 0.04em; }
+
+  .hero-right {
+    position: relative; z-index: 1; height: 100%;
+    min-height: calc(100vh - var(--nav-h));
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 8% 60px 0;
+    opacity: 0; animation: fadeIn 1.2s 0.4s ease forwards;
+  }
+  .hero-visual {
+    position: relative; width: 100%; max-width: 520px; aspect-ratio: 1;
+  }
+  .hero-visual-circle {
+    position: absolute; border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+  .hvc-1 {
+    width: 75%; height: 75%; top: 12%; left: 12%;
+    background: var(--clr-steel); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hvc-2 {
+    width: 30%; height: 30%; bottom: 8%; right: 0%;
+    background: var(--clr-accent); animation-delay: 2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hvc-3 {
+    width: 18%; height: 18%; top: 0%; left: 8%;
+    background: var(--clr-gold); animation-delay: 4s;
+  }
+  .hvc-inner {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2B3A4E 0%, #1A2535 100%);
+  }
+  .hvc-inner-icon { font-size: 72px; margin-bottom: 8px; }
+  .hvc-inner-text {
+    font-family: var(--ff-head); color: rgba(255,255,255,0.15);
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .hero-gear-svg {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    opacity: 0.12; animation: rotateSlow 20s linear infinite;
+  }
+  .hero-floating-tag {
+    position: absolute; background: var(--clr-surface); border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg); padding: 12px 16px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 500; white-space: nowrap;
+    animation: float 5s ease-in-out infinite;
+  }
+  .hft-1 { top: 8%; right: 2%; animation-delay: 1s; }
+  .hft-2 { bottom: 18%; left: -2%; animation-delay: 3s; }
+  .tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--clr-accent); flex-shrink: 0; }
+  .tag-dot.green { background: #3B6D11; }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--clr-steel); padding: 14px 0; overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 60px; white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--ff-head); font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.7); letter-spacing: 0.08em; text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--clr-accent); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 8%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--clr-accent); margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 1.5px; background: var(--clr-accent);
+  }
+  .section-h2 {
+    font-family: var(--ff-head); font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.1; letter-spacing: -1.5px; color: var(--clr-ink);
+  }
+  .section-h2 em { font-style: normal; color: var(--clr-accent); }
+  .section-sub {
+    margin-top: 16px; font-size: 16px; font-weight: 300; color: var(--clr-ink2);
+    max-width: 560px; line-height: 1.75;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--clr-surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-visual {
+    position: relative; aspect-ratio: 0.9;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-bg-shape {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--clr-steel) 0%, #1A2535 100%);
+    border-radius: 2px 48px 2px 48px;
+    clip-path: polygon(0 5%, 95% 0, 100% 95%, 5% 100%);
+  }
+  .about-stat-cards {
+    position: absolute; display: flex; flex-direction: column; gap: 14px;
+    right: -32px; top: 50%; transform: translateY(-50%);
+  }
+  .about-stat-card {
+    background: var(--clr-surface); border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg); padding: 16px 20px; min-width: 140px;
+    box-shadow: var(--shadow);
+  }
+  .asc-num {
+    font-family: var(--ff-head); font-size: 24px; font-weight: 700;
+    color: var(--clr-accent); letter-spacing: -0.5px;
+  }
+  .asc-label { font-size: 11px; color: var(--clr-ink3); margin-top: 2px; }
+  .about-inner-icon {
+    position: absolute; font-size: 120px; opacity: 0.07; color: #fff;
+  }
+  .about-text { font-size: 16px; font-weight: 300; color: var(--clr-ink2); line-height: 1.8; margin-top: 24px; }
+  .about-features {
+    margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .about-feature {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .af-icon {
+    width: 40px; height: 40px; border-radius: var(--radius);
+    background: rgba(200,73,10,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+    border: 1px solid rgba(200,73,10,0.15);
+  }
+  .af-title { font-size: 14px; font-weight: 500; color: var(--clr-ink); }
+  .af-desc { font-size: 13px; color: var(--clr-ink3); margin-top: 4px; line-height: 1.5; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--clr-bg); }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--clr-border);
+    border: 1px solid var(--clr-border); border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .service-card {
+    background: var(--clr-surface); padding: 40px 32px;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--clr-accent); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--clr-card); }
+  .sc-num {
+    font-family: var(--ff-head); font-size: 11px; font-weight: 600;
+    color: var(--clr-ink3); letter-spacing: 0.1em; margin-bottom: 20px;
+  }
+  .sc-icon {
+    width: 52px; height: 52px; border-radius: var(--radius);
+    background: var(--clr-bg); border: 1px solid var(--clr-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .service-card:hover .sc-icon {
+    background: rgba(200,73,10,0.08); border-color: rgba(200,73,10,0.2);
+  }
+  .sc-title { font-family: var(--ff-head); font-size: 20px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 14px; }
+  .sc-desc { font-size: 14px; color: var(--clr-ink2); line-height: 1.7; }
+  .sc-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 24px; font-size: 13px; color: var(--clr-accent);
+    text-decoration: none; font-weight: 500; letter-spacing: 0.02em;
+    transition: gap 0.2s;
+  }
+  .sc-link:hover { gap: 10px; }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--clr-steel); }
+  #products .section-label { color: rgba(255,255,255,0.5); }
+  #products .section-label::before { background: rgba(255,255,255,0.3); }
+  #products .section-h2 { color: #fff; }
+  #products .section-sub { color: rgba(255,255,255,0.55); }
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; }
+  .product-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg); padding: 32px 24px 28px;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .product-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+    background: linear-gradient(transparent, rgba(200,73,10,0.08));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); border-color: rgba(200,73,10,0.3); }
+  .product-card:hover::after { opacity: 1; }
+  .pc-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+  .pc-title { font-family: var(--ff-head); font-size: 17px; font-weight: 600; color: #fff; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .pc-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+  .pc-badge {
+    display: inline-flex; margin-top: 16px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px;
+    background: rgba(200,73,10,0.15); color: var(--clr-accent2); border: 1px solid rgba(200,73,10,0.2);
+  }
+
+  /* ── SYSTEMS ── */
+  #systems { background: var(--clr-surface); }
+  .systems-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; margin-top: 56px; }
+  .systems-nav { position: sticky; top: calc(var(--nav-h) + 24px); }
+  .sys-nav-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--clr-border2);
+    font-size: 14px; font-weight: 400; color: var(--clr-ink3);
+    transition: color 0.2s; position: relative;
+    text-decoration: none;
+  }
+  .sys-nav-item::before {
+    content: ''; width: 3px; height: 0; background: var(--clr-accent);
+    position: absolute; left: -16px; top: 50%; transform: translateY(-50%);
+    transition: height 0.3s; border-radius: 2px;
+  }
+  .sys-nav-item:hover, .sys-nav-item.active { color: var(--clr-ink); }
+  .sys-nav-item.active::before { height: 28px; }
+  .sys-nav-num { font-family: var(--ff-head); font-size: 11px; color: var(--clr-ink3); width: 24px; }
+  .systems-cards { display: flex; flex-direction: column; gap: 20px; }
+  .system-card {
+    background: var(--clr-card); border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg); padding: 32px; display: flex; gap: 24px;
+    align-items: flex-start; transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .system-card:hover { box-shadow: var(--shadow); transform: translateX(4px); }
+  .sys-icon-box {
+    width: 56px; height: 56px; border-radius: var(--radius);
+    background: rgba(200,73,10,0.07); border: 1px solid rgba(200,73,10,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .sys-title { font-family: var(--ff-head); font-size: 18px; font-weight: 600; letter-spacing: -0.4px; }
+  .sys-desc { font-size: 14px; color: var(--clr-ink2); line-height: 1.7; margin-top: 8px; }
+  .sys-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .sys-tag {
+    font-size: 11px; padding: 4px 12px; border-radius: 20px;
+    background: var(--clr-bg); color: var(--clr-ink2); border: 1px solid var(--clr-border);
+  }
+
+  /* ── STATS BAND ── */
+  #stats {
+    background: var(--clr-accent); padding: 64px 8%;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--ff-head); font-size: 48px; font-weight: 800;
+    color: #fff; letter-spacing: -2px; line-height: 1;
+  }
+  .stat-suffix { font-size: 28px; }
+  .stat-label {
+    margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.7);
+    font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.2); align-self: stretch; }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--clr-bg); }
+  .awards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; }
+  .award-card {
+    background: var(--clr-surface); border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg); padding: 32px 24px;
+    transition: box-shadow 0.3s, transform 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .award-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+  .award-icon { font-size: 36px; margin-bottom: 20px; }
+  .award-title { font-family: var(--ff-head); font-size: 17px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 12px; }
+  .award-desc { font-size: 13px; color: var(--clr-ink2); line-height: 1.65; flex: 1; }
+  .award-year {
+    margin-top: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--clr-gold);
+  }
+
+  /* ── CLIENTS ── */
+  #clients { background: var(--clr-surface); text-align: center; }
+  #clients .section-label, #clients .section-h2, #clients .section-sub { text-align: center; margin-left: auto; margin-right: auto; }
+  .clients-tabs {
+    display: flex; gap: 8px; justify-content: center; margin-top: 48px; flex-wrap: wrap;
+  }
+  .client-tab {
+    padding: 10px 22px; border-radius: 40px; font-size: 13px; font-weight: 400;
+    background: transparent; border: 1px solid var(--clr-border);
+    color: var(--clr-ink2); transition: all 0.2s;
+  }
+  .client-tab.active, .client-tab:hover {
+    background: var(--clr-accent); color: #fff; border-color: var(--clr-accent);
+  }
+  .clients-logos {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--clr-border); margin-top: 40px;
+    border: 1px solid var(--clr-border); border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .client-logo-cell {
+    background: var(--clr-surface); padding: 32px 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-head); font-size: 14px; font-weight: 600;
+    color: var(--clr-ink3); letter-spacing: -0.3px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .client-logo-cell:hover { background: var(--clr-card); color: var(--clr-ink); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--clr-ink); position: relative; overflow: hidden; }
+  .contact-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 80% 50%, rgba(200,73,10,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 40% at 10% 80%, rgba(43,58,78,0.4) 0%, transparent 60%);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; position: relative; z-index: 1; }
+  #contact .section-label { color: rgba(255,255,255,0.4); }
+  #contact .section-label::before { background: rgba(255,255,255,0.25); }
+  #contact .section-h2 { color: #fff; }
+  #contact .section-sub { color: rgba(255,255,255,0.45); }
+  .contact-infos { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .contact-info-item { display: flex; gap: 18px; align-items: flex-start; }
+  .ci-icon {
+    width: 44px; height: 44px; border-radius: var(--radius);
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .ci-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .ci-value { font-size: 15px; color: rgba(255,255,255,0.85); font-weight: 300; line-height: 1.5; }
+  .contact-form {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg); padding: 40px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+  .form-input {
+    width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius);
+    font-family: var(--ff-body); font-size: 14px; color: rgba(255,255,255,0.85);
+    transition: border-color 0.2s, background 0.2s; resize: vertical;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  .form-input:focus { outline: none; border-color: var(--clr-accent); background: rgba(255,255,255,0.08); }
+  .form-select { appearance: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0C0A; padding: 60px 8% 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+  .footer-brand-desc { font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.75; margin-top: 16px; max-width: 280px; }
+  .footer-col-title { font-family: var(--ff-head); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 14px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom {
+    margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: var(--radius);
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-link:hover { background: var(--clr-accent); color: #fff; border-color: var(--clr-accent); }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed; bottom: 32px; right: 32px; z-index: 900;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--clr-accent); color: #fff; border: none;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    box-shadow: 0 4px 16px rgba(200,73,10,0.35);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s;
+    text-decoration: none;
+  }
+  .back-top.visible { opacity: 1; transform: translateY(0); }
+  .back-top:hover { background: var(--clr-accent2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes rotateSlow {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; padding: calc(var(--nav-h) + 40px) 8% 60px; }
+    .hero-right { display: none; }
+    .hero-stats { gap: 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .systems-layout { grid-template-columns: 1fr; }
+    .systems-nav { display: none; }
+    #stats { grid-template-columns: 1fr 1fr; }
+    .stat-divider { display: none; }
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+    .clients-logos { grid-template-columns: repeat(3, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .services-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 60px 6%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    #stats { grid-template-columns: 1fr 1fr; }
+    .clients-logos { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero-h1 { letter-spacing: -1px; }
+    .hero-stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">RG</div>
+    RG Engineering
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#systems">Systems</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us →</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Menu" onclick="toggleMobileNav()" style="background:none;border:1px solid var(--clr-border);padding:8px 10px;border-radius:4px;font-size:18px;">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Industrial Engineering Excellence
+    </div>
+    <h1 class="hero-h1">
+      <span class="block">Engineering</span>
+      <span class="block accent">Better</span>
+      <span class="block">Environments</span>
+    </h1>
+    <p class="hero-desc">
+      RG Engineering delivers world-class ventilation, air handling, and pollution control solutions for industries across the nation — built on decades of expertise and relentless innovation.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services <span class="btn-arrow">→</span></a>
+      <a href="#about" class="btn-secondary">Our Story <span class="btn-arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">30<span>+</span></div>
+        <div class="hero-stat-label">Years of Excellence</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">400<span>+</span></div>
+        <div class="hero-stat-label">Industry Clients</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div>
+        <div class="hero-stat-num">3000<span>+</span></div>
+        <div class="hero-stat-label">Projects Delivered</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-circle hvc-1">
+        <div class="hvc-inner">
+          <svg class="hero-gear-svg" width="260" height="260" viewBox="0 0 200 200" fill="none">
+            <path d="M100 60 A40 40 0 1 1 99.9 60Z" stroke="white" stroke-width="2" fill="none"/>
+            <path d="M100 30 L100 10 M130 40 L145 25 M150 70 L170 70 M140 100 L160 115 M115 130 L115 150 M85 130 L85 150 M60 100 L40 115 M50 70 L30 70 M70 40 L55 25 M100 170 L100 190" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:72px;">⚙️</div>
+          <div class="hvc-inner-text">RG Engineering</div>
+        </div>
+      </div>
+      <div class="hero-visual-circle hvc-2">
+        <div style="font-size:32px; color:#fff;">🏭</div>
+      </div>
+      <div class="hero-visual-circle hvc-3"></div>
+
+      <div class="hero-floating-tag hft-1">
+        <div class="tag-dot green"></div>
+        Certified ISO 9001:2015
+      </div>
+      <div class="hero-floating-tag hft-2">
+        <div class="tag-dot"></div>
+        40,000+ Equipment Installed
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="marquee-dot"></span>Axial Flow Fans</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Centrifugal Fans</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>HVAC Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Dust Extraction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Air Pollution Control</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pressurization Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Evaporative Cooling</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fume Extraction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>GI & MS Ducts</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Bag Filters</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span>Axial Flow Fans</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Centrifugal Fans</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>HVAC Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Dust Extraction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Air Pollution Control</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pressurization Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Evaporative Cooling</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fume Extraction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>GI & MS Ducts</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Bag Filters</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-bg-shape"></div>
+      <div class="about-inner-icon" style="top:50%;left:50%;transform:translate(-50%,-50%)">🏗️</div>
+      <div class="about-stat-cards">
+        <div class="about-stat-card">
+          <div class="asc-num">30+</div>
+          <div class="asc-label">Years Served</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="asc-num">400+</div>
+          <div class="asc-label">Satisfied Clients</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="asc-num">4</div>
+          <div class="asc-label">Industry Awards</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label reveal">Who We Are</div>
+      <h2 class="section-h2 reveal reveal-delay-1">An Endeavor Meeting<br><em>Triumph with Rapidity</em></h2>
+      <p class="about-text reveal reveal-delay-2">
+        RG Engineering nurtures an enterprise to stand tall in the realm of engineering by proffering the finest engineering services, superior standard of equipment, and peak performance through updated technologies and modern management principles — specializing in Air Handling and Air Pollution Control Systems.
+      </p>
+      <p class="about-text reveal reveal-delay-2" style="margin-top:12px;">
+        Our aspiration is not merely financial accrual — it is to meet superlative standards of engineering services in every project we undertake, across every industry we serve.
+      </p>
+      <div class="about-features reveal reveal-delay-3">
+        <div class="about-feature">
+          <div class="af-icon">🎯</div>
+          <div>
+            <div class="af-title">Precision Engineering</div>
+            <div class="af-desc">Every system designed to exact industrial specifications</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="af-icon">🔬</div>
+          <div>
+            <div class="af-title">R&D Driven</div>
+            <div class="af-desc">Continuous research keeps our solutions at the cutting edge</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="af-icon">🛡️</div>
+          <div>
+            <div class="af-title">Quality Certified</div>
+            <div class="af-desc">ISO 9001:2015 compliant processes and manufacturing</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="af-icon">🌍</div>
+          <div>
+            <div class="af-title">Pan-India Reach</div>
+            <div class="af-desc">Projects delivered across public, private & overseas sectors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-head">
+    <div>
+      <div class="section-label reveal">What We Do</div>
+      <h2 class="section-h2 reveal reveal-delay-1">Core <em>Services</em></h2>
+    </div>
+    <a href="#contact" class="btn-secondary reveal" style="white-space:nowrap;">Request a Quote →</a>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="sc-num">01</div>
+      <div class="sc-icon">💨</div>
+      <div class="sc-title">Ventilation & Air Handling</div>
+      <p class="sc-desc">Complete ventilation solutions encompassing pressurization, exhaust, and supply systems for industrial and commercial buildings of all scales.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="sc-num">02</div>
+      <div class="sc-icon">🌡️</div>
+      <div class="sc-title">HVAC Systems</div>
+      <p class="sc-desc">Heating, ventilation, and air conditioning systems engineered for demanding industrial environments — ensuring comfort, energy efficiency, and precision climate control.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="sc-num">03</div>
+      <div class="sc-icon">🌫️</div>
+      <div class="sc-title">Air Pollution Control</div>
+      <p class="sc-desc">Advanced dust extraction, fume scrubbing, and cyclone collection systems that meet the highest environmental and regulatory compliance standards.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="sc-num">04</div>
+      <div class="sc-icon">❄️</div>
+      <div class="sc-title">Evaporative Cooling</div>
+      <p class="sc-desc">Cost-effective evaporative air-cooling systems designed to create comfortable working conditions for personnel, machinery, and materials in large industrial spaces.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="sc-num">05</div>
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">EPC & Turnkey Projects</div>
+      <p class="sc-desc">End-to-end engineering, procurement, and construction for complex industrial systems — from initial concept and design through commissioning and handover.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="sc-num">06</div>
+      <div class="sc-icon">🔩</div>
+      <div class="sc-title">Maintenance & AMC</div>
+      <p class="sc-desc">Comprehensive annual maintenance contracts and post-installation support to ensure your systems remain at peak operational performance throughout their lifespan.</p>
+      <a href="#" class="sc-link">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label reveal">Our Range</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Industrial <em style="color:var(--clr-accent2)">Products</em></h2>
+  <p class="section-sub reveal reveal-delay-2">Believing in ever-evolving insight — our product line is continuously refined through dedicated R&D for superior performance and reliability.</p>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <span class="pc-icon">🔄</span>
+      <div class="pc-title">Limit Load Fans</div>
+      <p class="pc-desc">Non-overloading fans that operate safely across full pressure range without motor burnout risk.</p>
+      <span class="pc-badge">High Performance</span>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <span class="pc-icon">🌀</span>
+      <div class="pc-title">Axial Flow Fans</div>
+      <p class="pc-desc">High-volume, low-pressure airflow machines ideal for general ventilation and cooling applications.</p>
+      <span class="pc-badge">High Volume</span>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <span class="pc-icon">⚡</span>
+      <div class="pc-title">Centrifugal Fans</div>
+      <p class="pc-desc">Powerful fans engineered for medium to high pressure applications in industrial process environments.</p>
+      <span class="pc-badge">High Pressure</span>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <span class="pc-icon">🏭</span>
+      <div class="pc-title">Air Cooling Units</div>
+      <p class="pc-desc">Packaged air cooling units suitable for transformer, motor, and industrial equipment cooling.</p>
+      <span class="pc-badge">Precision Cooling</span>
+    </div>
+    <div class="product-card reveal">
+      <span class="pc-icon">🔍</span>
+      <div class="pc-title">Pre, Fine & Auto-Viscous Filters</div>
+      <p class="pc-desc">Layered filtration systems providing multi-stage particulate removal for clean air environments.</p>
+      <span class="pc-badge">Multi-Stage</span>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <span class="pc-icon">💼</span>
+      <div class="pc-title">Pulse Jet Bag Filters</div>
+      <p class="pc-desc">Automated self-cleaning bag filtration systems for continuous dust and particulate collection.</p>
+      <span class="pc-badge">Auto-Cleaning</span>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <span class="pc-icon">🌪️</span>
+      <div class="pc-title">Cyclone Dust Collectors</div>
+      <p class="pc-desc">Centrifugal separation technology for heavy-duty particulate extraction in harsh environments.</p>
+      <span class="pc-badge">Heavy Duty</span>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <span class="pc-icon">🔗</span>
+      <div class="pc-title">GI & MS Ducts</div>
+      <p class="pc-desc">Prefabricated galvanized and mild steel ductwork built to project-specific dimensions and specifications.</p>
+      <span class="pc-badge">Custom Fabricated</span>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems">
+  <div class="section-label reveal">Solutions</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Engineered <em>Systems</em></h2>
+  <p class="section-sub reveal reveal-delay-2">Highly specialized, credible, and accomplished systems for a wide range of industrial applications — adapting new technologies resourcefully.</p>
+  <div class="systems-layout">
+    <nav class="systems-nav reveal">
+      <a href="#s1" class="sys-nav-item active"><span class="sys-nav-num">01</span>Pressurization & Ventilation</a>
+      <a href="#s2" class="sys-nav-item"><span class="sys-nav-num">02</span>Evaporative Air-Cooling</a>
+      <a href="#s3" class="sys-nav-item"><span class="sys-nav-num">03</span>HVAC Systems</a>
+      <a href="#s4" class="sys-nav-item"><span class="sys-nav-num">04</span>Dust Extraction</a>
+      <a href="#s5" class="sys-nav-item"><span class="sys-nav-num">05</span>Fume Extraction</a>
+      <a href="#s6" class="sys-nav-item"><span class="sys-nav-num">06</span>General Supply & Exhaust</a>
+      <a href="#s7" class="sys-nav-item"><span class="sys-nav-num">07</span>Mill Motor Ventilation</a>
+      <a href="#s8" class="sys-nav-item"><span class="sys-nav-num">08</span>Aspiration Systems</a>
+    </nav>
+    <div class="systems-cards">
+      <div class="system-card reveal" id="s1">
+        <div class="sys-icon-box">🏢</div>
+        <div class="sys-content">
+          <div class="sys-title">Pressurization & Ventilation Systems</div>
+          <p class="sys-desc">Creates a positive pressure environment, preventing dust ingress into electrical MCC rooms, control rooms, and relay panels — critical for safe operations in dusty industrial zones.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">MCC Rooms</span><span class="sys-tag">Control Panels</span><span class="sys-tag">Relay Panels</span><span class="sys-tag">Switchgear Rooms</span>
+          </div>
+        </div>
+      </div>
+      <div class="system-card reveal reveal-delay-1" id="s2">
+        <div class="sys-icon-box">❄️</div>
+        <div class="sys-content">
+          <div class="sys-title">Evaporative Air-Cooling Systems</div>
+          <p class="sys-desc">Purpose-built systems for creating comfortable working conditions for personnel, machinery, and materials in large manufacturing and process facilities — energy-efficient alternatives to conventional AC.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">Warehouses</span><span class="sys-tag">Foundries</span><span class="sys-tag">Textile Mills</span><span class="sys-tag">Workshops</span>
+          </div>
+        </div>
+      </div>
+      <div class="system-card reveal reveal-delay-2" id="s3">
+        <div class="sys-icon-box">🌡️</div>
+        <div class="sys-content">
+          <div class="sys-title">Heating Ventilation & Air Conditioning</div>
+          <p class="sys-desc">Comprehensive HVAC solutions for process industries, server rooms, clean rooms, and administrative buildings requiring precise temperature, humidity, and air quality control.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">Process Industries</span><span class="sys-tag">Clean Rooms</span><span class="sys-tag">Server Rooms</span><span class="sys-tag">Offices</span>
+          </div>
+        </div>
+      </div>
+      <div class="system-card reveal" id="s4">
+        <div class="sys-icon-box">💨</div>
+        <div class="sys-content">
+          <div class="sys-title">Dust Extraction & Collection Systems</div>
+          <p class="sys-desc">High-efficiency extraction systems for removing dust from grinding, crushing, blasting, and other abrasive industrial processes — protecting workers and meeting pollution norms.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">Mining</span><span class="sys-tag">Cement Plants</span><span class="sys-tag">Steel Plants</span><span class="sys-tag">Power Plants</span>
+          </div>
+        </div>
+      </div>
+      <div class="system-card reveal reveal-delay-1" id="s5">
+        <div class="sys-icon-box">🌫️</div>
+        <div class="sys-content">
+          <div class="sys-title">Fume Extraction & Scrubbing Systems</div>
+          <p class="sys-desc">Chemical scrubbers and fume extraction systems designed to neutralize toxic gases and capture hazardous particulates from chemical, pharmaceutical, and electroplating industries.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">Chemical Plants</span><span class="sys-tag">Pharmaceuticals</span><span class="sys-tag">Electroplating</span><span class="sys-tag">Labs</span>
+          </div>
+        </div>
+      </div>
+      <div class="system-card reveal reveal-delay-2" id="s6">
+        <div class="sys-icon-box">🔃</div>
+        <div class="sys-content">
+          <div class="sys-title">General Supply & Exhaust Systems</div>
+          <p class="sys-desc">Balanced fresh air supply and exhaust systems maintaining optimal indoor air quality across factories, workshops, laboratories, and commercial buildings.</p>
+          <div class="sys-tags">
+            <span class="sys-tag">Factories</span><span class="sys-tag">Workshops</span><span class="sys-tag">Commercial</span><span class="sys-tag">Laboratories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num">30<span class="stat-suffix">+</span></div>
+    <div class="stat-label">Years Served</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">400<span class="stat-suffix">+</span></div>
+    <div class="stat-label">Satisfied Clients</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">3K<span class="stat-suffix">+</span></div>
+    <div class="stat-label">Successful Projects</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">40K<span class="stat-suffix">+</span></div>
+    <div class="stat-label">Equipment Installed</div>
+  </div>
+</div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label reveal">Recognition</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Industry <em>Awards</em></h2>
+  <p class="section-sub reveal reveal-delay-2">Our commitment to engineering excellence has been consistently recognized by leading industry bodies and government organizations.</p>
+  <div class="awards-grid">
+    <div class="award-card reveal">
+      <div class="award-icon">🏅</div>
+      <div class="award-title">Hind Rattan Award</div>
+      <p class="award-desc">Received for outstanding services, exceptional achievements, and lasting contribution to the industrial engineering sector.</p>
+      <div class="award-year">1994</div>
+    </div>
+    <div class="award-card reveal reveal-delay-1">
+      <div class="award-icon">⭐</div>
+      <div class="award-title">Best Vendor Award</div>
+      <p class="award-desc">Recognized by BHEL, Bhopal as the best vendor for engineering products, acknowledging superior quality and delivery standards.</p>
+      <div class="award-year">BHEL · 2018</div>
+    </div>
+    <div class="award-card reveal reveal-delay-2">
+      <div class="award-icon">🏆</div>
+      <div class="award-title">Business Excellence Award</div>
+      <p class="award-desc">Awarded by Business Sphere Group for industry leadership in Project Engineering of HVAC systems across India.</p>
+      <div class="award-year">Business Sphere · 2018</div>
+    </div>
+    <div class="award-card reveal reveal-delay-3">
+      <div class="award-icon">🥇</div>
+      <div class="award-title">Gold Award</div>
+      <p class="award-desc">Presented by Business Sphere Group for being the Most Trusted Company in Project Engineering of HVAC systems in India.</p>
+      <div class="award-year">Business Sphere · 2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-label reveal">Trusted By</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Our <em>Clientele</em></h2>
+  <p class="section-sub reveal reveal-delay-2">Serving the public and private sectors, EPC companies, and overseas clients across diverse industries for over three decades.</p>
+  <div class="clients-tabs reveal">
+    <button class="client-tab active" onclick="filterClients('all', this)">All Clients</button>
+    <button class="client-tab" onclick="filterClients('public', this)">Public Sector</button>
+    <button class="client-tab" onclick="filterClients('private', this)">Private Sector</button>
+    <button class="client-tab" onclick="filterClients('epc', this)">EPC Companies</button>
+    <button class="client-tab" onclick="filterClients('overseas', this)">Overseas</button>
+  </div>
+  <div class="clients-logos reveal" id="clients-logos">
+    <div class="client-logo-cell" data-category="public">BHEL</div>
+    <div class="client-logo-cell" data-category="public">NTPC</div>
+    <div class="client-logo-cell" data-category="public">SAIL</div>
+    <div class="client-logo-cell" data-category="public">ONGC</div>
+    <div class="client-logo-cell" data-category="public">GAIL</div>
+    <div class="client-logo-cell" data-category="private">Hindalco</div>
+    <div class="client-logo-cell" data-category="private">Tata Steel</div>
+    <div class="client-logo-cell" data-category="private">Vedanta</div>
+    <div class="client-logo-cell" data-category="private">JSW Steel</div>
+    <div class="client-logo-cell" data-category="private">Ambuja</div>
+    <div class="client-logo-cell" data-category="epc">L&T</div>
+    <div class="client-logo-cell" data-category="epc">Thermax</div>
+    <div class="client-logo-cell" data-category="epc">Voltas</div>
+    <div class="client-logo-cell" data-category="epc">Punj Lloyd</div>
+    <div class="client-logo-cell" data-category="epc">Petrofac</div>
+    <div class="client-logo-cell" data-category="overseas">Oman LNG</div>
+    <div class="client-logo-cell" data-category="overseas">Saudi Aramco</div>
+    <div class="client-logo-cell" data-category="overseas">KNPC</div>
+    <div class="client-logo-cell" data-category="overseas">Qatar Steel</div>
+    <div class="client-logo-cell" data-category="overseas">ADNOC</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="section-label reveal">Get In Touch</div>
+      <h2 class="section-h2 reveal reveal-delay-1">Let's Build<br><em style="color:var(--clr-accent2)">Together</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Ready to enhance your industrial environment? Our experienced team is here to assess your needs, provide expert guidance, and deliver world-class solutions.</p>
+      <div class="contact-infos reveal reveal-delay-3">
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Address</div>
+            <div class="ci-value">601, V4 Tower, Plot No.14 Karkardooma Community Centre, Delhi 110092</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-value">+91 11 4062 3004</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">enquiries@rgengineering.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🕒</div>
+          <div>
+            <div class="ci-label">Working Hours</div>
+            <div class="ci-value">Mon – Sat: 9:00 AM – 6:00 PM IST</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Ramesh">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Gupta">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="ramesh@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Company / Organization</label>
+        <input type="text" class="form-input" placeholder="BHEL, Tata Steel, etc.">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-input form-select">
+          <option value="" style="background:#1A1814">Select a service...</option>
+          <option style="background:#1A1814">Ventilation & Air Handling</option>
+          <option style="background:#1A1814">HVAC Systems</option>
+          <option style="background:#1A1814">Air Pollution Control</option>
+          <option style="background:#1A1814">Evaporative Cooling</option>
+          <option style="background:#1A1814">EPC / Turnkey Project</option>
+          <option style="background:#1A1814">Maintenance / AMC</option>
+          <option style="background:#1A1814">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Details</label>
+        <textarea class="form-input" rows="4" placeholder="Briefly describe your project, scale, and any specific requirements..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm(this)">
+        Send Enquiry <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="nav-logo" style="color:#fff;">
+        <div class="nav-logo-mark">RG</div>
+        RG Engineering
+      </a>
+      <p class="footer-brand-desc">Engineering better environments through innovation, expertise, and an unwavering commitment to quality — since 1994.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Ventilation Systems</a></li>
+        <li><a href="#">HVAC Solutions</a></li>
+        <li><a href="#">Air Pollution Control</a></li>
+        <li><a href="#">Evaporative Cooling</a></li>
+        <li><a href="#">EPC Projects</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#">Axial Flow Fans</a></li>
+        <li><a href="#">Centrifugal Fans</a></li>
+        <li><a href="#">Bag Filters</a></li>
+        <li><a href="#">Air Cooling Units</a></li>
+        <li><a href="#">GI & MS Ducts</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Major Projects</a></li>
+        <li><a href="#">Installations</a></li>
+        <li><a href="#">Clientele</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 RG Engineering Industry. All Rights Reserved.</div>
+    <div class="social-links">
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">tw</a>
+      <a href="#" class="social-link">yt</a>
+      <a href="#" class="social-link">fb</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-top" id="backTop" aria-label="Back to top">↑</a>
+
+<script>
+  // CURSOR
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .service-card, .product-card, .system-card, .award-card, .client-logo-cell, .nav-cta').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+
+  // CLIENTS FILTER
+  function filterClients(cat, btn) {
+    document.querySelectorAll('.client-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.client-logo-cell').forEach(cell => {
+      const show = cat === 'all' || cell.dataset.category === cat;
+      cell.style.display = show ? 'flex' : 'none';
+    });
+  }
+
+  // CONTACT FORM
+  function submitForm(btn) {
+    btn.textContent = 'Sending...';
+    btn.style.background = 'var(--clr-steel)';
+    setTimeout(() => {
+      btn.textContent = '✓ Enquiry Sent — We\'ll respond within 24 hours';
+      btn.style.background = '#3B6D11';
+    }, 1500);
+  }
+
+  // SYSTEMS NAV
+  const sysItems = document.querySelectorAll('.sys-nav-item');
+  const sysCards = document.querySelectorAll('.system-card');
+  const sysObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        sysItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.6 });
+  sysCards.forEach(c => sysObs.observe(c));
+
+  // MOBILE NAV
+  function toggleMobileNav() {
+    const nav = document.querySelector('.nav-links');
+    if (nav.style.display === 'flex') {
+      nav.style.display = '';
+      nav.style.position = '';
+    } else {
+      nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = '72px';
+      nav.style.left = '0';
+      nav.style.right = '0';
+      nav.style.background = 'var(--clr-surface)';
+      nav.style.padding = '20px 8%';
+      nav.style.borderBottom = '1px solid var(--clr-border)';
+      nav.style.gap = '20px';
+      nav.style.zIndex = '999';
+    }
+  }
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const inc = target / 60;
+    const timer = setInterval(() => {
+      start += inc;
+      if (start >= target) { start = target; clearInterval(timer); }
+      const display = target >= 1000 ? Math.round(start / 1000) + 'K' : Math.round(start) + '';
+      el.innerHTML = display + '<span class="stat-suffix">' + suffix + '</span>';
+    }, 20);
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      const nums = document.querySelectorAll('.stat-num');
+      const data = [{v:30,s:'+'},{v:400,s:'+'},{v:3000,s:'+'},{v:40000,s:'+'}];
+      nums.forEach((n, i) => animateCounter(n, data[i].v, data[i].s));
+      statsObs.disconnect();
+    }
+  }, { threshold: 0.5 });
+  statsObs.observe(document.getElementById('stats'));
+</script>
+</body>
+</html>
